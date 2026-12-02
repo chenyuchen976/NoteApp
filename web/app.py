@@ -28,9 +28,9 @@ from flask import (
 DB_HOST = os.environ.get("DB_HOST", "db")
 DB_NAME = os.environ.get("DB_NAME", "notesapp")
 DB_USER = os.environ.get("DB_USER", "notesapp")
-DB_PASSWORD = os.environ.get("POSTGRES_PASSWORD", "notesapp_pg_pw_2024")
-JWT_SECRET = os.environ.get("JWT_SECRET") or secrets.token_hex(32)
-SECRET_KEY = os.environ.get("SECRET_KEY", "dev-session-key")
+DB_PASSWORD = os.environ["POSTGRES_PASSWORD"]
+JWT_SECRET = os.environ["JWT_SECRET"]
+SECRET_KEY = os.environ["SECRET_KEY"]
 
 app = Flask(__name__)
 app.secret_key = SECRET_KEY
@@ -434,3 +434,4 @@ def healthz():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
+
